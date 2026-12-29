@@ -1188,7 +1188,7 @@ void func_80180B3C(s32 a0)
     D_800A5E60 += 0x28;
     setlen(pkt, 9);
     pkt->code = 0x2C;
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     x = ((Unkstruct_80185810 *)frame)->unk4;
     y = ((Unkstruct_80185810 *)frame)->unk6;
     pkt->code |= 2;

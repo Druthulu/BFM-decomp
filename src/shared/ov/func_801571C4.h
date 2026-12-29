@@ -1,7 +1,7 @@
 /* func_801571C4 — shared body (overlay slot 0x80128158, h_exact b04b8b2c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *a4, SVECTOR *a5, SVECTOR *a6, s32 *a7, SVECTOR *a8, s32 a9, u16 a10, u8 *a11, u8 *a12)
+u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *a4, SVECTOR *a5, SVECTOR *a6, Unkstruct_801202A0 **a7, SVECTOR *a8, s32 a9, u16 a10, u8 *a11, u8 *a12)
 {
   s16 sp18[4];
   u16 local_40;
@@ -39,7 +39,7 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
           *a12 = 0;
           *a6 = guess_g_BoxHitNormalX;
           ret |= 4;
-          *a7 = (s32)e;
+          *a7 = e;
         }
         else
         {
@@ -54,7 +54,7 @@ u32 func_801571C4(Unkstruct_80126B58 *a0, u16 a1, u16 a2, SVECTOR *a3, SVECTOR *
           }
           guess_PostActorEvent(e, a1, a2 & 0x7fff, sp18, a0->unk20.h->unk10.m.vy);
           *a5 = guess_g_BoxHitNormalX;
-          *a7 = (s32)e;
+          *a7 = e;
           *a8 = guess_g_BoxHitCenterX;
           ret |= 1;
           if ((a9 & 0x7f) != 0)

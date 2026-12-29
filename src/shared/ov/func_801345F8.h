@@ -5,8 +5,8 @@ s32 func_801345F8(Map_80133AB0 *param_1)
     u32 c1, c2, cnt; u8 *v14;
     u16 uVar6, uVar2, rem;
     u16 *ptmp, *puVar4, uVar1, harg;
-    int hi; S0_801347A0 *iVar9; S0_801347A0 *iVar8; int tbl;
-    void *uVar3, *uVar10;
+    int hi; u8 *iVar9; S0_801347A0 *iVar8; int tbl;
+    SVECTOR *uVar3; s32 *uVar10;
     S0_801347A0 *puVar7;
 
     c1 = ((int)((u16)cc->vx + 0x8000) >> 7 & 0x1ff) - (u32)param_1->ox;
@@ -21,14 +21,14 @@ s32 func_801345F8(Map_80133AB0 *param_1)
         engData_801A4458 = puVar7->f0.u;
         return 1;
       do_mult:
-        tbl = (int)param_1->cells;
-        uVar10 = param_1->p0C;
-        uVar3 = param_1->p10;
-        iVar9 = (S0_801347A0 *)(param_1->p18);
-        iVar8 = (S0_801347A0 *)(param_1->p1C);
+        tbl = (int)param_1->cells.p;
+        uVar10 = param_1->p0C.p;
+        uVar3 = param_1->p10.p;
+        iVar9 = param_1->p18.p;
+        iVar8 = param_1->p1C.p;
         ptmp = (u16 *)((((u32)(u16)uVar2 * (u32)param_1->w + (u32)(u16)uVar6) * 2 & 0xffff) * 2 + tbl);
         cnt = ptmp[1];
-        v14 = param_1->p14;
+        v14 = param_1->p14.p;
         puVar4 = (u16 *)(v14 + *ptmp) + cnt - 1;
         for (;;) {
             rem = cnt--;
@@ -38,7 +38,7 @@ s32 func_801345F8(Map_80133AB0 *param_1)
             hi = uVar1 & 0x8000;
             harg = hi;
             if (hi == 0)
-                puVar7 = (S0_801347A0 *)((u8 *)iVar9 + (u32)uVar1 * 0x12);
+                puVar7 = (S0_801347A0 *)(iVar9 + (u32)uVar1 * 0x12);
             else
                 puVar7 = iVar8 + (uVar1 & 0x7fff);
             if (func_801347A0((short)harg, puVar7, uVar3, uVar10) != 0)

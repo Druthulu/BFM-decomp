@@ -28,7 +28,7 @@ s32 func_80149954(Unkstruct_80126B58 *s0) {
     buf.x = 0x12;
     buf.vx = (s32)s0;
     buf.unk2 = 0;
-    *(s16 *)&buf.z = -0x1E;
+    buf.z = -0x1E;
     buf.unk6 = 0;
     buf.vy = 0;
     buf.vz = 0;

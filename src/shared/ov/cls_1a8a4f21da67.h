@@ -8,5 +8,5 @@ void SHARED_FN(Unkstruct_8011DB30 *a0) {
     func_80129350(s0, a1);
 
     s0->unk8.i.hi.u = s0->unk8.i.hi.u + s0->unk2C.i.lo.u;
-    func_80133060((HiLo32 *)&s0->unk4, &s0->unk4.val.s, -0x180);
+    func_80133060(&s0->unk4.hl, &s0->unk4.val.s, -0x180);
 }

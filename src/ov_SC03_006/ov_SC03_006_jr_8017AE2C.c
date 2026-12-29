@@ -1074,7 +1074,7 @@ void func_8017F510(s32 arg0, s32 arg1, s32 arg2)
     part = (Part *)(arg1 + 0x14);
     nparts = *(s32 *)(arg1 + 8);
     vtx = *(u8 **)(arg1 + 0x10);
-    ot = (u32)&D_800A6610[(((Unkstruct_8012956C *)base)->unkA3D2) << 14];
+    ot = (u32)D_800A6610[((Unkstruct_8012956C *)base)->unkA3D2];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;
@@ -4091,7 +4091,7 @@ void func_801859E4(s32 a0) {
         return;
     }
 
-    CAST_ALIAS(s16, obj, 0x6) = D_80126CB4;
+    CAST_ALIAS(s16, obj, 0x6) = D_80126CB4.vx;
     CAST_ALIAS(s16, obj, 0xA) = D_80126CB6;
     ((Unkstruct_801202A0 *)obj)->unkC.i.hi.u = D_80126CB8;
 

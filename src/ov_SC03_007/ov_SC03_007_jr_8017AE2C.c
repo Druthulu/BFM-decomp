@@ -1737,7 +1737,7 @@ found:
     goto tail;
 
 armB:
-    CAST_ALIAS(s16, a0, 0x6) = D_80126CB4;
+    CAST_ALIAS(s16, a0, 0x6) = D_80126CB4.vx;
     CAST_ALIAS(s16, a0, 0xA) = D_80126CB6;
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = D_80126CB8;
 
@@ -2207,7 +2207,7 @@ s32 func_80180AF4(void) {
 
 void func_80180C48(s32 a0) {
 
-    D_80126CB4 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
+    D_80126CB4.vx = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
     D_80126CB6 = CAST_ALIAS(u16, a0, 0xa);
     D_80126CB8 = CAST_ALIAS(u16, a0, 0xe);
 }
@@ -2333,7 +2333,7 @@ void func_80180E3C(s32 a0) {
         *(s16 *)(s0 + 0x16) = -4;
     }
 
-    D_80126CB4 = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
+    D_80126CB4.vx = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
     D_80126CB6 = CAST_ALIAS(u16, s0, 0xA);
     D_80126CB8 = CAST_ALIAS(u16, s0, 0xE);
 }
@@ -2392,7 +2392,7 @@ void func_80180F4C(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkFC.h = 0;
     }
 
-    D_80126CB4 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
+    D_80126CB4.vx = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
     D_80126CB6 = CAST_ALIAS(u16, a0, 0xA);
     D_80126CB8 = CAST_ALIAS(u16, a0, 0xE);
 }
@@ -2464,7 +2464,7 @@ void func_801810E4(s32 a0) {
         }
     }
 
-    D_80126CB4 = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
+    D_80126CB4.vx = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
     D_80126CB6 = CAST_ALIAS(u16, s0, 0xA);
     D_80126CB8 = CAST_ALIAS(u16, s0, 0xE);
 }
@@ -2525,7 +2525,7 @@ void func_801813D0(s32 a0) {
     }
 
 end:
-    D_80126CB4 = CAST_SIGN(u16, s0, 6);
+    D_80126CB4.vx = CAST_SIGN(u16, s0, 6);
     D_80126CB6 = CAST_SIGN(u16, s0, 0xA);
     D_80126CB8 = CAST_SIGN(u16, s0, 0xE);
 }
@@ -2568,7 +2568,7 @@ void func_80181544(s32 a0) {
             guess_RequestSound(0x526, 0);
             ((Unkstruct_801202A0 *)s0)->unk84 = 10;
         }
-        D_80126CB4 = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
+        D_80126CB4.vx = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
         D_80126CB6 = CAST_ALIAS(u16, s0, 0xA);
         D_80126CB8 = CAST_ALIAS(u16, s0, 0xE);
     }
@@ -2681,7 +2681,7 @@ void func_80181954(s32 a0) {
     }
 
 end:
-    D_80126CB4 = CAST_SIGN(u16, s0, 0x6);
+    D_80126CB4.vx = CAST_SIGN(u16, s0, 0x6);
     D_80126CB6 = CAST_SIGN(u16, s0, 0xA);
     D_80126CB8 = CAST_SIGN(u16, s0, 0xE);
 }
@@ -2708,7 +2708,7 @@ void func_80181A44(s32 a0) {
     func_800291A0(0xCC, 1);
 
     CAST_WIDTH(u16, s0, 0x5C) = 0;
-    D_80126CB4 = CAST_SIGN(u16, s0, 6);
+    D_80126CB4.vx = CAST_SIGN(u16, s0, 6);
     D_80126CB6 = CAST_SIGN(u16, s0, 0xA);
     D_80126CB8 = CAST_SIGN(u16, s0, 0xE);
 }
@@ -2741,7 +2741,7 @@ void func_80181B04(s32 a0) {
         guess_RequestSound(0x526, 0);
         ((Unkstruct_801202A0 *)s0)->unk84 = 10;
     }
-    D_80126CB4 = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
+    D_80126CB4.vx = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
     D_80126CB6 = CAST_ALIAS(u16, s0, 0xA);
     D_80126CB8 = CAST_ALIAS(u16, s0, 0xE);
 }

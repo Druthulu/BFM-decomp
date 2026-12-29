@@ -2036,7 +2036,7 @@ extern u8 *D_800A5E60;
  * rot/trans matrix (3 paths), RTPS the actor position, rejects it outside
  * +-200/+-160, RTPT the two extent vectors through D_801BC9B4, fills a 0x28-byte
  * POLY_FT4 packet off the D_800A5E60 bump allocator and addPrim()s it into the OT
- * at &D_800A6610[guess_g_DoubleBufferIndex << 14] (read base-relative: guess_g_RenderWork + 0xA3D2).
+ * at D_800A6610[guess_g_DoubleBufferIndex] (read base-relative: guess_g_RenderWork + 0xA3D2).
  *
  * BANKED byte-identical, P32 T4b hand pass (S85, 2026-09-06), cookbook §501-P:
  * the S83 Fable draft (DIFF 13 at exact length, five register pins + a zero-byte
@@ -2077,7 +2077,7 @@ void func_80185810(s32 a0)
     long otz;              /* sp+0x60 */
     u8 *base;
     u8 *p;
-    u8 *ob;
+    u32 *ob;
     u32 ot16;
     PTag_85810 *q;
     u32 flags;
@@ -2185,7 +2185,7 @@ void func_80185810(s32 a0)
     p[3] = 9;
     p[7] = 0x2C;
     ot16 = ((Unkstruct_8012956C *)base)->unkA3D2;
-    ob = &D_800A6610[ot16 << 14];
+    ob = D_800A6610[ot16];
     uu = ((Unkstruct_80185810 *)spr)->unk4;
     cl = ((Unkstruct_80185810 *)spr)->unk6;
     p[7] |= 2;

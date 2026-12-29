@@ -1597,7 +1597,7 @@ void func_8018ABC0(s32 param) {
  *
  * D2/whole-TU grep: this TU (ov_SC03_090_jr_8017CA80.c) already establishes
  * `extern u8 D_800A6610[];` / `extern short guess_g_DoubleBufferIndex;` function-scope
- * externs and `ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];` in
+ * externs and `ot = (u32)D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex)];` in
  * func_8017CA80 (:2814-2849) and other sibling functions in this same file
  * -- reused verbatim here. The gte_* asm macros are already #defined
  * earlier in this TU (first at :2690, redefined identically at :3283) and
@@ -1628,7 +1628,7 @@ void func_8018AC0C(void *a0, void *a1)
     s32 i;
     u16 w;
 
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     s = *(Src_8018AC0C **)((s32)a0 + 0x20);
     if (s == 0) {
         return;

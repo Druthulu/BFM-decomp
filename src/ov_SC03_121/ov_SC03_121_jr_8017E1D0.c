@@ -514,7 +514,7 @@ void func_8017F234(s32 param_1)
         CAST_ALIAS(s16, param_1, 0x8C) = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
         {
             s16 k = -0x82;
-            CAST_ALIAS(s16, param_1, 0xFC) = D_80126CB4 - ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
+            CAST_ALIAS(s16, param_1, 0xFC) = D_80126CB4.vx - ((Unkstruct_801202A0 *)param_1)->unk88.w.unk88;
             CAST_ALIAS(s16, param_1, 0xFE) = k - ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8A;
         }
         ((Unkstruct_801202A0 *)param_1)->unk100.h = D_80126CB8 - ((Unkstruct_801202A0 *)param_1)->unk88.w.unk8C;

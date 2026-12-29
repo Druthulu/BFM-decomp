@@ -1,6 +1,6 @@
 /* func_80135A4C: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_80135A4C(Unkstruct_8001C9D0 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3) {
-    s32 *p;
+    Unkstruct_80135EB0 *p;
     MATRIX *base;
     s32 flag;
     s32 acc;
@@ -15,12 +15,12 @@ s32 func_80135A4C(Unkstruct_8001C9D0 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3) {
         return 0;
     case 1:
         base = &a0->unk34.coord;
-        p = (s32 *)((a1 & 0xFFFFFFF) | 0x80000000);
+        p = (Unkstruct_80135EB0 *)((a1 & 0xFFFFFFF) | 0x80000000);
         flag = 0;
         break;
     case 2:
         base = &a0->unk34.coord;
-        p = (s32 *)((a1 & 0xFFFFFFF) | 0x80000000);
+        p = (Unkstruct_80135EB0 *)((a1 & 0xFFFFFFF) | 0x80000000);
         flag = 1;
         break;
     case 3:
@@ -29,18 +29,18 @@ s32 func_80135A4C(Unkstruct_8001C9D0 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3) {
         flag = 0;
         break;
     case 4:
-        base = (MATRIX *)&engData_801A445C;
+        base = &engData_801A445C.m;
         p = &engData_801A447C;
         flag = 1;
         break;
     }
 
     if (a1 < 0) {
-        if (func_80135EB0((Unkstruct_80135EB0 *)p, -0x8000) != 0) {
+        if (func_80135EB0(p, -0x8000) != 0) {
             goto docall;
         }
-        for (p = (s32 *)*p; p != 0; p = (s32 *)*p) {
-            if (func_80135EB0((Unkstruct_80135EB0 *)p, -0x8000) != 0) {
+        for (p = p->unk0; p != 0; p = p->unk0) {
+            if (func_80135EB0(p, -0x8000) != 0) {
 docall:
                 func_80136A94(flag, a0, a3, base);
                 return 1;

@@ -7,7 +7,7 @@ void func_801372B0(void) {
     Svec_801372B0 in;
     Svec_801372B0 out;
     GsLINE prim;
-    register u8 *mat __asm__("$23") = (u8 *)guess_g_RenderWork;            /* $s7 = base; +0x18 after branch */  // !FAKE: pin $23 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
+    Unkstruct_8012956C *work = guess_g_RenderWork; register MATRIX *mat __asm__("$23");            /* $s7 = base; +0x18 after branch */  // !FAKE: pin $23 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
     s32 white;                       /* $s3, assigned lazily in-if */
     s16 ax;                          /* $s0 = out.vx+0x7B */
     s16 ay;                          /* $s1 = out.vx+0x75 */
@@ -17,7 +17,7 @@ void func_801372B0(void) {
     in.vy = 0;
     in.vx = 0;
     if (D_800B9A11 != 1) {
-        mat += 0x18;                                         /* addiu $s7, $s7, 0x18 (post-branch) */
+        mat = &work->unk18;                                         /* addiu $s7, $s7, 0x18 (post-branch) */
         white = 0xFF;
         /* --- corner 0: +X axis, white line from (0x78,-0x5A) --- */
         in.vx = 0x10;

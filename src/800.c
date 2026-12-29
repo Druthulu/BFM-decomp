@@ -499,13 +499,13 @@ s32 func_80013478(HiLo32 *a0, SVECTOR *a1) {
 
 void func_800134FC(s16 param_1, s32 param_2, s32 param_3)
 {
-    s16 m0[16];
+    MATRIX m0;
     MATRIX m1;
     s32 sin_val;
     s32 cos_val;
     s32 v1;
 
-    func_80013F3C(m0);
+    func_80013F3C(&m0);
 
     sin_val = rsin(param_1);
     cos_val = rcos(param_1);
@@ -522,15 +522,15 @@ void func_800134FC(s16 param_1, s32 param_2, s32 param_3)
     m1.m[1][2] = v1;
     m1.m[2][0] = 0;
 
-    gte_lwx2_ctc2x2_lwx3_ctc2x3_3eb0(m0, ((s16 *)&m1));
+    gte_lwx2_ctc2x2_lwx3_ctc2x3_3eb0(&m0, ((s16 *)&m1));
 
-    func_8001282C(m0);
-    ApplyMatrixLV(m0, param_2, param_3);
+    func_8001282C(&m0);
+    ApplyMatrixLV(&m0, param_2, param_3);
 }
 
 void func_80013694(s16 angle, void *a1, void *a2)
 {
-    s16 matrix[16];
+    MATRIX matrix;
     s16 rot[16];
     s32 sin_val;
     s32 cos_val;
@@ -538,7 +538,7 @@ void func_80013694(s16 angle, void *a1, void *a2)
     s16 *rotp;
     s16 *matp;
 
-    func_80013F3C(matrix);
+    func_80013F3C(&matrix);
     sin_val = rsin(angle);
     cos_val = rcos(angle);
 
@@ -549,7 +549,7 @@ void func_80013694(s16 angle, void *a1, void *a2)
     rot[8] = cos_val;
     rotp = rot;
     rot[7] = sin_val;
-    matp = matrix;
+    matp = &matrix.m[0][0];
     rot[1] = 0;
     rot[2] = 0;
     rot[3] = 0;
@@ -573,14 +573,14 @@ void func_80013694(s16 angle, void *a1, void *a2)
 
 void func_8001382C(s16 angle, void *a1, void *a2)
 {
-    s16 matrix[16];
+    MATRIX matrix;
     MATRIX rot;
     s32 cos_val;
     s16 sin_val;
     s32 v1;
     void *rotp;
 
-    func_80013F3C(matrix);
+    func_80013F3C(&matrix);
     sin_val = rsin(angle);
     cos_val = rcos(angle);
 
@@ -596,31 +596,31 @@ void func_8001382C(s16 angle, void *a1, void *a2)
     rot.m[2][1] = 0;
     rot.m[2][2] = cos_val;
 
-    gte_SetRotMatrix(matrix);
+    gte_SetRotMatrix(&matrix);
 
     gte_ldclmv(rotp);
 
     gte_rtir();
 
-    gte_stclmv(&matrix[0]);
+    gte_stclmv(&matrix.m[0][0]);
 
     gte_ldclmv(&rot.m[0][1]);
 
     gte_rtir();
 
-    gte_stclmv(&matrix[1]);
+    gte_stclmv(&matrix.m[0][1]);
 
     gte_ldclmv(&rot.m[0][2]);
 
     gte_rtir();
 
-    gte_stclmv(&matrix[2]);
+    gte_stclmv(&matrix.m[0][2]);
 
-    func_8001282C(matrix);
-    ApplyMatrixLV(matrix, a1, a2);
+    func_8001282C(&matrix);
+    ApplyMatrixLV(&matrix, a1, a2);
 }
 
-void func_80013F3C(void *ptr);
+void func_80013F3C(MATRIX *m);
 
 void func_800139C8(s16 param_1, void *param_2, void *param_3)
 {
@@ -628,7 +628,7 @@ void func_800139C8(s16 param_1, void *param_2, void *param_3)
     s32 cos_val;
     s16 *ip;
     s16 *rp;
-    MTX_139C8 ident;
+    MATRIX ident;
     MTX_139C8 rotm;
 
     func_80013F3C(&ident);
@@ -663,7 +663,7 @@ void func_800139C8(s16 param_1, void *param_2, void *param_3)
 
 void func_80013B64(s32 param_1, s32 param_2, s32 param_3)
 {
-    s16 matrix[16];
+    MATRIX matrix;
     s16 rot[16];
     s32 sin_val;
     s32 cos_val;
@@ -671,7 +671,7 @@ void func_80013B64(s32 param_1, s32 param_2, s32 param_3)
     s16 *rotp;
     s16 *matp;
 
-    func_80013F3C(matrix);
+    func_80013F3C(&matrix);
     sin_val = rsin((s16)param_1);
     cos_val = rcos((s16)param_1);
 
@@ -681,7 +681,7 @@ void func_80013B64(s32 param_1, s32 param_2, s32 param_3)
     rot[8] = 0x1000;
     rotp = rot;
     rot[3] = sin_val;
-    matp = matrix;
+    matp = &matrix.m[0][0];
     rot[1] = v1;
     rot[2] = 0;
     rot[5] = 0;
@@ -710,7 +710,7 @@ void func_80013B64(s32 param_1, s32 param_2, s32 param_3)
 
 void func_80013CFC(short param_1, void *param_2, void *param_3)
 {
-    s16 matrix[16];
+    MATRIX matrix;
     MATRIX rot;
     s32 sin_val;
     s32 cos_val;
@@ -718,7 +718,7 @@ void func_80013CFC(short param_1, void *param_2, void *param_3)
     s16 *rotp;
     s16 *matp;
 
-    func_80013F3C(matrix);
+    func_80013F3C(&matrix);
     sin_val = rsin(param_1);
     cos_val = rcos(param_1);
 
@@ -728,7 +728,7 @@ void func_80013CFC(short param_1, void *param_2, void *param_3)
     rot.m[2][2] = 0x1000;
     rotp = ((s16 *)&rot);
     rot.m[1][0] = sin_val;
-    matp = matrix;
+    matp = &matrix.m[0][0];
     rot.m[0][1] = v1;
     rot.m[0][2] = 0;
     rot.m[1][2] = 0;
@@ -920,7 +920,7 @@ void func_80014390(void) {
     D_800B9A18 = 2;
 }
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 
 void func_800143AC(void)
 {
@@ -5858,9 +5858,9 @@ s32 func_8001A9D8(void) {
 
 void func_8001A9F8(s32 a0)
 {
-    extern u8 D_800A6610[];
+    extern u32 D_800A6610[][0x1000];
 
-    u32 *p = (u32 *)(D_800A6610 + (guess_g_DoubleBufferIndex << 14));
+    u32 *p = D_800A6610[guess_g_DoubleBufferIndex];
     u32 *q1;
     u32 *q2;
 
@@ -6595,7 +6595,7 @@ void func_8001B85C(void) {
  * @class: MATCH (was LENGTH-DRIFT/+1 -> ADDRESSING -> MATCH)
  */
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 s32 func_8001B86C(s32 arg0)
@@ -6611,9 +6611,9 @@ s32 func_8001B86C(s32 arg0)
         u8 *q = D_8007BA70 + guess_g_DoubleBufferIndex * 80000;
 
         *D_800A651C[guess_g_DoubleBufferIndex] =
-            (s32)(D_800A6610 + (guess_g_DoubleBufferIndex << 14));
+            (s32)D_800A6610[guess_g_DoubleBufferIndex];
         *D_800A6528[guess_g_DoubleBufferIndex] =
-            (s32)(D_800A6610 + 4 + (guess_g_DoubleBufferIndex << 14));
+            (s32)&D_800A6610[guess_g_DoubleBufferIndex][1];
         D_800A5E60 = q;
         func_80059BFC(otTbl[guess_g_DoubleBufferIndex * 5], 2);
         func_8001BA84();
@@ -6749,7 +6749,7 @@ void func_8001BB60(void)
  * (the same file-scope spellings func_8001B86C and func_8001D3FC already use).
  */
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001BBBC(s32 a0, s32 a1, u8 a2)
@@ -6808,7 +6808,7 @@ void func_8001BBBC(s32 a0, s32 a1, u8 a2)
  * ordering table (D_800A6610 + guess_g_DoubleBufferIndex * 0x4000).  Same idiom as the -O0
  * func_8001212C in src/boot.c. */
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001BC6C(s32 a0, s32 a1)
@@ -7733,7 +7733,7 @@ void func_8001D388(Unkstruct_800B5BD8 *param_1, s32 *a1)
  */
 
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001D3FC(Unkstruct_800B5BD8 *arg0)
@@ -7764,7 +7764,7 @@ void func_8001D3FC(Unkstruct_800B5BD8 *arg0)
         sc = (u32)guess_g_DoubleBufferIndex;
         mode = (attr >> 24) & 3;
         shift = 2 - mode;
-        slot = &((PTag_8001D3FC *)(D_800A6610 + (sc << 14)))[pri];
+        slot = &((PTag_8001D3FC *)D_800A6610[sc])[pri];
         func_8001D70C(arg0);
         do {
             cur = (POLY_FT4 *)D_800A5E60;
@@ -7934,7 +7934,7 @@ void func_8001D8C4(Unkstruct_800B5BD8 *a0, u8 * a1_p, u8 * a2_p) {
                  /* 0x04 */
     /* 0x0C */
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 void func_8001E094(Unkstruct_800B5BD8 *arg0);
 void func_8001E378(Unkstruct_800B5BD8 *param_1);
@@ -7968,7 +7968,7 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
     normal.vz = -0x1000;
     mode = (attr >> 24) & 3;
     shift = 2 - mode;
-    ot = (u32 *)(D_800A6610 + (guess_g_DoubleBufferIndex << 14));
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
 
     if (!(attr & 0x1040)) {
         if (param_1->unk34.mat != 0) {
@@ -8417,7 +8417,7 @@ void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
 
  /* 0x0C */
 
-extern u8  D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001EA14(Unkstruct_800B5BD8 *p)
@@ -8439,7 +8439,7 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
     s32 fpv;
     u8 mode;
     s32 base;
-    u8 *ob;
+    u32 *ob;
     u32 *ot;
     POLY_FT4 *pk;
     u8 *mp;
@@ -8470,7 +8470,7 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
     }
 
     z = otz + 1;
-    ob = (guess_g_DoubleBufferIndex << 14) + D_800A6610;
+    ob = D_800A6610[guess_g_DoubleBufferIndex];
     if ((p->head.unk2C.u & 0xC000) != 0) {
         if ((p->head.unk2C.u & 0xC000) == 0xC000) {
             z -= (p->head.unk2C.u & 0xFFF);
@@ -8716,7 +8716,7 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
 
 /* ---- GTE inline macros (house spelling, suffixed to avoid TU collisions) ---- */
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
@@ -8799,7 +8799,7 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
         gte_stszotz(&otz);
         if ((flag & ~0x1000) == 0) {
             d = otz + 1;
-            otbase = (u32 *)&D_800A6610[base->unkA3D2 << 14];
+            otbase = D_800A6610[base->unkA3D2];
             pri = arg0->head.unk2E.u;
             if (pri & 0xC000) {
                 if ((pri & 0xC000) == 0xC000) {
@@ -10056,7 +10056,7 @@ s32 func_80021174(s32 a0, s32 a1)
 
 
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_80021284(Unkstruct_800B5BD8 *arg0)
@@ -10174,7 +10174,7 @@ void func_80021284(Unkstruct_800B5BD8 *arg0)
                     /* 8 */
 
 
-extern u8 D_800A6610[]; extern u32 aD800A6610_ot[][0x1000] __asm__("D_800A6610");
+extern u32 D_800A6610[][0x1000];
 
 /* func_8001E094 / func_8001E378 are DEFINED in src/800.c (file-scope decls at
  * 10238/10239, bodies at 10453/10588) with these exact prototypes -- do not
@@ -10257,7 +10257,7 @@ void func_800215F4(Unkstruct_800B5BD8 *obj)
     s32 *pz;
     u32 t, c;
 
-    ot = aD800A6610_ot[guess_g_DoubleBufferIndex];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     vp = obj->head.unk20.s;
     if (obj->unk34.s != 0) {
         func_8001E094((s32)obj);
@@ -10590,7 +10590,7 @@ void func_800215F4(Unkstruct_800B5BD8 *obj)
      /* 8 bytes */
     /* 32 bytes */
 
-extern u8  D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 
 void func_80021D38(Unkstruct_800B5BD8 *p)
 {
@@ -10755,7 +10755,7 @@ void func_80021D38(Unkstruct_800B5BD8 *p)
 
  /* 0x50 */
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 
 void func_800221A8(Unkstruct_8001C9D0 *o) {
     SV221A8 sv0;
@@ -11492,7 +11492,7 @@ void func_800234E4(Poly12Obj *a0, u16 a1, u16 a2) {
 
 
 
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 void func_80023570(Unkstruct_800B5BD8 *arg0)
@@ -11528,7 +11528,7 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
         addX = arg0->head.unk8.w.unk8.u;
         addY = arg0->head.unk8.w.unkA.u;
         idx = arg0->head.unk2C.u;
-        ot = (u32 *)(D_800A6610 + (sc << 14));
+        ot = D_800A6610[sc];
         code = (flags & 0x40000000) ? 0x62 : 0x60;
         tagconst = 0x03000000;
         sc = idx << 2;
@@ -11635,7 +11635,7 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
  * D_800A5E60 u8*, D_800A6610 u8[], GetTPage/func_8005A600 as the TU spells them.
  */
 extern u8 *D_800A5E60;
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 
 void func_8002374C(Unkstruct_800B5BD8 *arg0)
 {
@@ -11891,7 +11891,7 @@ void func_8002374C(Unkstruct_800B5BD8 *arg0)
  * Symbols audited against this target's own relocation lines (law 1c): the .s
  * carries %hi/%lo of guess_g_RenderWork, D_800A6610, guess_g_DoubleBufferIndex, D_800A5E60 and no jal.
  */
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern u8 *D_800A5E60;
 
 
@@ -11922,7 +11922,7 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
     prims = (u16 *)arg0->head.unk20.rec;
     b9 = guess_g_DoubleBufferIndex;
     flags = arg0->head.unk4.u;
-    otab = (PTag_80023BF0 *)(b9 * 0x4000 + D_800A6610);
+    otab = (PTag_80023BF0 *)D_800A6610[b9];
 
     if (flags & 0x4000000) {
         u8 *m = mat + 0x18;
@@ -15421,7 +15421,7 @@ s32 func_8002AA3C(void) {
 #include "shared/multi/cls_767854057419.h"
 #undef SHARED_FN
 
-s32 func_8002AAB4(void) {
+char *func_8002AAB4(void) {
     s32 a;
     s32 b;
     s32 c;
@@ -15437,7 +15437,7 @@ s32 func_8002AAB4(void) {
     avg = (a + b + c + d) / 4;
     for (i = 0; (thr = D_800638A0[i * 2]) != 0; i++) {
         if (avg >= thr) {
-            return D_800638A0[i * 2 + 1];
+            return (char *)D_800638A0[i * 2 + 1];
         }
     }
     return D_800638EC;

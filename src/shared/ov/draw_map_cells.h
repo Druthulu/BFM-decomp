@@ -35,7 +35,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0)
     SHARED_SLOT_B(&SHARED_SLOT, &rect, arg0->unk60);
 
     pkt.b = D_800A5E60;
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
 
     cx0 = (rect.x + 0x4000) / 512;
     cx1 = (rect.x + rect.w + 0x4000) / 512 + 2;

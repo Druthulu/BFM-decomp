@@ -2,9 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80165CA0(void) {
     s32 i;
-    s32 off;
     Unkstruct_8011D030 *q;
-    Unkstruct_8011D030 *a1; s32 base;
+    Unkstruct_8011D030 *a1;
     Unkstruct_800B5BD8 *p; Unkstruct_8001C9D0 *m;
     short v;
     short w;
@@ -14,10 +13,9 @@ void func_80165CA0(void) {
         if (q->unk0 != 0) D_80126728[q->unk0](q);
         i = i + 1; q++;
     } while (i < 0x1e);
-    i = 0; off = 0;
+    i = 0;
     do {
-        base = (s32)guess_g_SmallObjectPool; 
-        a1 = (Unkstruct_8011D030 *)(off + base);
+        a1 = &guess_g_SmallObjectPool[i];
         p = a1->unk20.s;
         if (p != 0) {
             MATRIX *q2;
@@ -33,6 +31,6 @@ void func_80165CA0(void) {
                 p->head.unk8.w.unk8.s = a1->unk4.i.hi.s; p->head.unk8.w.unkA.s = a1->unk8.i.hi.s; p->head.unk8.w.unkC.s = a1->unkC.i.hi.s;
             }
         }
-        i = i + 1; off = off + 0x58;
+        i = i + 1;
     } while (i < 0x1e);
 }

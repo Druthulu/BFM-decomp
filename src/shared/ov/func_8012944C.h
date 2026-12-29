@@ -12,7 +12,7 @@ void func_8012944C(void) {
         *g = 0;
     }
     D_80114EE0 = 1;
-    base = (Ent_956C *)(&guess_g_BackgroundLayers);
+    base = guess_g_BackgroundLayers;
     i = 0;
     sh = 0x30000;
     p = &base->bg.scrolly;

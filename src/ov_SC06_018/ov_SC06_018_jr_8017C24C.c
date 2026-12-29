@@ -193,7 +193,7 @@ void func_8017D4DC(s32 arg0) {
 
 int func_8017D874(short *a0) {
     int data[3];
-    data[0] = D_80126CAC - a0[3];
+    data[0] = D_80126CAC.vx - a0[3];
     data[1] = 0;
     data[2] = D_80126CB0 - a0[7];
     gte_lwc2x3_sqr_6a00();

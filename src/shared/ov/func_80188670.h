@@ -32,7 +32,7 @@ L_ce4:
     obj->head.unk10.m.vy = self->unk20.h->unk10.m.vy;
     obj->head.unk4.u |= 0x51000000;
     obj->head.unk24.b.unk27.u = 0xED;
-    guess_StartPairSequence((s32)obj, (s32)&D_801EAC88, (PairSeqEnt_80128EA8 *)&D_801918C8);
+    guess_StartPairSequence((s32)obj, (s32)&D_801EAC88, D_801918C8);
     self->unkC0 = 1;
     self->unkBC = D_80191918;
     self->unk58 = (s32)&D_801918F8 | 0x40000000;

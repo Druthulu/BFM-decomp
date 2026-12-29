@@ -2862,7 +2862,7 @@ void func_80181E04(void)
     SVECTOR2 vb;                                /* sp+0x38 */
     struct { s32 flag, sz0, sz1, sz2; } g;      /* sp+0x40 */
     u8 *pkt;
-    u8 *ot;
+    u32 *ot;
     u32 *otp;
     s32 i;
     s32 z;
@@ -2870,7 +2870,7 @@ void func_80181E04(void)
     func_800547D8(&engData_801A5888, &mtx);
     func_80052E38(&mtx);
 
-    ot = &D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     pkt = D_800A5E60;
 
     for (i = 0; i < 0x100; i++) {

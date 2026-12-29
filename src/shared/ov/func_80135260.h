@@ -2,7 +2,7 @@
 s32 func_80135260(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *arg3)
 {
     u8 dead[56];
-    s32 *p;
+    Unkstruct_80135EB0 *p;
     s32 flag;
     MATRIX *q;
     SVECTOR *pa;
@@ -17,12 +17,12 @@ s32 func_80135260(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
         return 0;
     case 1:
         q = &arg0->unk34.coord;
-        p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
+        p = (Unkstruct_80135EB0 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 0;
         break;
     case 2:
         q = &arg0->unk34.coord;
-        p = (s32 *)((arg1 & 0xFFFFFFF) | 0x80000000);
+        p = (Unkstruct_80135EB0 *)((arg1 & 0xFFFFFFF) | 0x80000000);
         flag = 1;
         break;
     case 3:
@@ -31,7 +31,7 @@ s32 func_80135260(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
         flag = 0;
         break;
     case 4:
-        q = (MATRIX *)&engData_801A445C;
+        q = &engData_801A445C.m;
         p = &engData_801A447C;
         flag = 1;
         break;
@@ -42,7 +42,7 @@ s32 func_80135260(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
     if (func_80135EB0(p, 0) != 0) {
         goto hit;
     }
-    p = (s32 *)*p;
+    p = p->unk0;
     if (p == 0) {
         return 0;
     }
@@ -54,7 +54,7 @@ hit:
     func_80136A94(flag, arg0, arg3, q);
     return 1;
 body:
-    p = (s32 *)*p;
+    p = p->unk0;
     if (p != 0) {
         goto loop;
     }

@@ -41,7 +41,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0, ModelBlob_8013C0F8 *arg1, s32 arg2, s32
     part = arg1->unk14;
     nparts = arg1->unk8;
     vtx = arg1->unk10;
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     ang = arg2;
     half = ang / 2;
     dy = arg3;

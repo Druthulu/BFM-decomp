@@ -1,7 +1,7 @@
 /* gives the actor a circle that lies towards the camera at its place, 0x38 above, size 0. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_800B5BD8 *spr;
-    u8 *p;
+    Poly12Obj *p;
     SVECTOR pos;
     SVECTOR rot;
 
@@ -14,11 +14,11 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     func_8001CD50(spr, p);
     engData_801EB221 = 0xFF;
     engData_801EB222 = 0xFF;
-    *p = 0xFF;
+    p->c0.r = 0xFF;
     engData_801EB226 = 8;
     engData_801EB224 = 8;
     engData_801EB225 = 0x18;
-    guess_BuildCircle12Points((struct Poly12Obj *)p, 0x100);
+    guess_BuildCircle12Points(p, 0x100);
     pos.vx = a0->unk4.i.hi.u;
     pos.vy = a0->unk8.i.hi.u - 0x38;
     pos.vz = a0->unkC.i.hi.u;

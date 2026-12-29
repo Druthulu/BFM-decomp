@@ -1591,7 +1591,7 @@ void func_8017FCFC(u16 *a0) {
  *
  * Four load-bearing source shapes (each byte-proven by removing it):
  *  1. §194-E house style from the neighbour func_8017C59C: gte_ldv3/rtpt macros, and the
- *     `ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14]` OT-base spelling.
+ *     `ot = (u32)D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex)]` OT-base spelling.
  *  2. `for (i = 0; i < 0x100; i++, p++)` with THREE `continue`s. Putting `p++` in the loop
  *     body instead gives the `continue`s a second landing pad, which costs the loop-back
  *     delay slot a nop (+1 ins) and reorders the three IV increments (was close=53).
@@ -1631,7 +1631,7 @@ void func_8017FD64(s32 arg0)
     p = (SVECTOR *)D_801C7600;
     func_800547D8(arg0 + 0x10, &mtx);
     func_80052E38(&mtx);
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
     pkt = D_800A5E60;
 
     for (i = 0; i < 0x100; i++, p++) {
@@ -3104,7 +3104,7 @@ void func_801824FC(s32 arg0) {
         ((void (*)(s32, s32))guess_InitModelObject)(v0, (s32)&D_801C0264);
         ((void (*)(s32, void *))guess_StartActorSequence)(arg0, &engData_8017EF34);
         *(s16 *)(arg0 + 2) = 1;
-        *(u16 *)(arg0 + 6) = D_80126CB4;
+        *(u16 *)(arg0 + 6) = D_80126CB4.vx;
         *(u16 *)(arg0 + 0xA) = D_80126CB6;
         *(u16 *)(arg0 + 0xE) = D_80126CB8;
         *(s32 *)(arg0 + 8) = 0xFDFE0000;

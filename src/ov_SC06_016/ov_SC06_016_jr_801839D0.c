@@ -981,7 +981,7 @@ void func_80184918(s32 a0) {
  *
  *  - `(otz << 2) + (u32)ot`, NOT `ot + otz`: gcc keeps the written operand order
  *    for the `addu`, and the target is `addu $s0, $v0, $s4` (offset first).
- *    Same reason `&D_800A6610[idx << 14]` gives `addu $s4, $v0, $v1`.
+ *    Same reason `D_800A6610[idx]` gives `addu $s4, $v0, $v1`.
  *
  *  - `mp` (a pointer local bound to &mtx) is what puts the matrix address in a
  *    callee-saved register ($s0) and turns both call-site setups into `addu

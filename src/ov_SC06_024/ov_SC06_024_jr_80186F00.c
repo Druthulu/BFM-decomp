@@ -972,7 +972,7 @@ void func_80188630(s32 a0) {
 
 void func_80188808(s32 param_1) {
 
-    extern u16 D_80126CB4;
+    extern SVECTOR D_80126CB4;
     extern u16 D_80126CB6;
     extern u16 D_80126CB8;
     u16 uVar1;
@@ -1012,7 +1012,7 @@ void func_80188808(s32 param_1) {
             s32 r = guess_TickWaitTimer(param_1);
             if (r == 0) return;
         }
-        CAST_WIDTH(u16, param_1, 0xF4) = D_80126CB4;
+        CAST_WIDTH(u16, param_1, 0xF4) = D_80126CB4.vx;
         *(u16 *)(param_1 + 0xF6) = D_80126CB6;
         {
             u16 tmp = D_80126CB8;

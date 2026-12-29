@@ -109,7 +109,7 @@ void SHARED_FN(Unkstruct_8017FA5C *arg0) {
     part = arg0->unkC.parts;
     nparts = arg0->unk8->unk8;
     vtx = arg0->unk8->unk10;
-    ot = (u32 *)&D_800A6610[base->unkA3D2 << 14];
+    ot = D_800A6610[base->unkA3D2];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

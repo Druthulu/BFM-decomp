@@ -9,8 +9,10 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, Map_80133AB0 *map)
     u32 hib;
     u16 harg;
     S0_801347A0 *s0;
-    void *p0C, *p10;
-    u8 *p14, *p18, *p1C;
+    s32 *p0C;
+    SVECTOR *p10;
+    u8 *p14, *p18;
+    S0_801347A0 *p1C;
 
     X = ((((u16)param_2 + 0x8000) >> 7) & 0x1ff) - map->ox;
     Xc = X;
@@ -21,14 +23,14 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, Map_80133AB0 *map)
     if ((u16)Y >= map->h)
         return 0;
 
-    p0C = map->p0C;
-    p10 = map->p10;
-    p18 = map->p18;
-    p1C = map->p1C;
+    p0C = map->p0C.p;
+    p10 = map->p10.p;
+    p18 = map->p18.p;
+    p1C = map->p1C.p;
     k = (Yc * map->w + Xc) * 2;
-    p14 = map->p14;
-    off = map->cells[k];
-    cnt = map->cells[k + 1];
+    p14 = map->p14.p;
+    off = map->cells.p[k];
+    cnt = map->cells.p[k + 1];
     lst = (u16 *)(p14 + off) + cnt - 1;
 
     while (cnt-- != 0) {
@@ -39,7 +41,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, Map_80133AB0 *map)
             s0 = (S0_801347A0 *)(p18 + raw * 18);
             lst--;
         } else {
-            s0 = (S0_801347A0 *)(p1C + (raw & 0x7fff) * 22);
+            s0 = p1C + (raw & 0x7fff);
             lst--;
         }
         if (func_80134C20((s16)(harg | param_1), s0, p10, p0C) != 0) {

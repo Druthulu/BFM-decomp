@@ -1,6 +1,6 @@
 /* walks the positions in +0xDC, 16 at most, up to the mark 0x8000: spawns actor 0x158 at each, or, when +0x70 is 0, places small object 0x11. The including site defines SHARED_FN. */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    s16 *pos = (s16 *)a0->unkDC.p;
+    s16 *pos = a0->unkDC.h;
     MATRIX *mat;
     s16 i;
     struct S8012C658 buf;

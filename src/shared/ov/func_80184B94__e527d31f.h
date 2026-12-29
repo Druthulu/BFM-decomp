@@ -1,7 +1,7 @@
 /* func_80184B94 — shared body (overlay slot 0x80128158, h_exact e527d31f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80184B94(Unkstruct_801202A0 *s0) {
-    u16 *s1 = (u16 *)s0->unkCC.p;
+    SVECTOR *s1 = s0->unkCC.v;
     s32 v1;
     s32 state;
     s32 msg;
@@ -13,11 +13,11 @@ void func_80184B94(Unkstruct_801202A0 *s0) {
         s32 tmp1;
         s32 tmp2;
         Unkstruct_801202A0 *base;
-        s0->unk4.i.hi.u = s1[0];
+        s0->unk4.i.hi.u = s1->vx;
         idx &= 0xF;
-        tmp1 = s1[1];
+        tmp1 = (u16)s1->vy;
         s0->unk8.i.hi.u = tmp1;
-        tmp2 = s1[2];
+        tmp2 = (u16)s1->vz;
         s0->unk2 = 1;
         s0->unkC.i.hi.u = tmp2;
         base = s0->unk64;

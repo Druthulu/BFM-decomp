@@ -10,7 +10,7 @@ s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, SVECTOR *param_3, SV
     s32 q1, q2;
     Unkstruct_80135EB0 *p;
     s32 t18, t1A, t1C;
-    s32 *m;
+    MatWords *m;
 
     in0.a = param_3->vx - param_1->unk34.f.unk48;
     in0.c = param_3->vz - param_1->unk34.f.unk50;
@@ -32,15 +32,15 @@ s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, SVECTOR *param_3, SV
         switch (mode) {
         case 0x60000000:
             m = &engData_801A445C;
-            *m = 0x1000000 / param_1->head.unk18.w.unk18.s;
+            m->w.w0 = 0x1000000 / param_1->head.unk18.w.unk18.s;
             q1 = 0x1000000 / param_1->head.unk18.w.unk1A.s;
             q2 = 0x1000000 / param_1->head.unk18.w.unk1C.s;
             engData_801A4460 = 0;
             engData_801A4468 = 0;
             engData_801A4464 = q1;
             engData_801A446C = q2;
-            func_80048EAC(&param_1->unk34, m);
-            ApplyTransposeMatrixLV(m, &in0, &in0);
+            func_80048EAC(&param_1->unk34, &m->m);
+            ApplyTransposeMatrixLV(&m->m, &in0, &in0);
             ApplyRotMatrixLV(&in1, &in1);
             result = 2;
             /* fallthrough */
@@ -66,7 +66,7 @@ s32 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, SVECTOR *param_3, SV
             vecin.vy = p->unkA.u;
             vecin.vz = p->unkE.u;
             ApplyRotMatrix(&vecin, &rotout);
-            engData_801A447C = 0;
+            engData_801A447C.unk0 = 0;
             engData_801A4482 = rotout.a;
             engData_801A4486 = rotout.b;
             engData_801A448A = rotout.c;

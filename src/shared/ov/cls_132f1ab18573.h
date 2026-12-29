@@ -2,7 +2,7 @@
  * exemplar src/ov_SC06_032/ov_SC06_032_jr_8017C24C.c:2914 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 int SHARED_FN(short *a0) {
     int data[3];
-    data[0] = D_80126CAC - a0[3];
+    data[0] = D_80126CAC.vx - a0[3];
     data[1] = 0;
     data[2] = D_80126CB0 - a0[7];
     gte_lwc2x3_sqr_6a00();

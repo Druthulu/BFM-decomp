@@ -1046,7 +1046,7 @@ void func_8017EC4C(s32 param_1)
     u32 w3;
 
     hit = 0;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
     dbase = ((u8 *)guess_g_RenderWork);
     func_8012EC04(param_1, D_801E1158, (s32 *)&cmat);
     guess_RotTransSVWithMatrix(&cmat, &D_80193440[0], &((Unkstruct_801202A0 *)param_1)->unkD0.w.unkD4.p->unk8);

@@ -3,7 +3,7 @@
 extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 void func_801379FC(void) {
     s32 i;
-    guess_g_GlyphUploadsLeft[0] = 0x24;
+    guess_g_GlyphUploadsLeft.left = 0x24;
     if ((D_80127524 != 0) && (D_80127524->unk0.val != 0)) {
         s32 p;
 

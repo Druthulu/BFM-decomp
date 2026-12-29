@@ -322,7 +322,7 @@ s32 func_8017DBD0(u32 a0v)
 
 #include "common.h"
 
-extern u16 D_80126CAC;
+extern SVECTOR D_80126CAC;
 
 void func_8017DC7C(s32 a0)
 {
@@ -330,7 +330,7 @@ void func_8017DC7C(s32 a0)
     s16 temp;
     s16 vol;
 
-    t = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - D_80126CAC;
+    t = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - (u16)D_80126CAC.vx;
     if (t < 0) {
         t = -t;
     }
@@ -623,14 +623,14 @@ void func_8017E428(s32 param_1) {
     func_8012AD50((void *)param_1);
 }
 
-extern u16 D_80126CAC;
+extern SVECTOR D_80126CAC;
 
 void func_8017E500(s32 a0)
 {
     s16 t;
 
     if (*(u16 *)(a0 + 0xFE) < 2) {
-        t = *(u16 *)(a0 + 6) - D_80126CAC;
+        t = *(u16 *)(a0 + 6) - (u16)D_80126CAC.vx;
         if (t < 0)
             t = -t;
         if (t >= 0x801) {

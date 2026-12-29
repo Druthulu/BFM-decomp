@@ -422,7 +422,7 @@ void func_80185B38(s32 a0)
     if (((Unkstruct_801202A0 *)a0)->unkE0.i.lo < 0) {
         if (((Unkstruct_801202A0 *)a0)->unkDC.i.lo != 1) {
             if ((s32)((Unkstruct_801202A0 *)a0)->extC.kSC02_005_801831A4.unkE8 & 0x800) {
-                q = ((s16)(D_80126CB4 - ((Unkstruct_801202A0 *)a0)->unk4.i.hi.s) + 0x2A) / 0x54;
+                q = ((s16)(D_80126CB4.vx - ((Unkstruct_801202A0 *)a0)->unk4.i.hi.s) + 0x2A) / 0x54;
                 d = D_80126CB8 - D_80195ACC;
                 if (q >= 4) {
                     q = 3;
@@ -437,7 +437,7 @@ void func_80185B38(s32 a0)
                     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.s = D_80195ACC + 0x54;
                 }
             } else {
-                e = D_80126CB4 + 0x80;
+                e = D_80126CB4.vx + 0x80;
                 d = D_80126CB8 - ((Unkstruct_801202A0 *)a0)->unkC.i.hi.s;
                 CAST_ALIAS(s16, a0, 0x6) = -0x80;
                 if (e < -0x2A) {

@@ -1382,7 +1382,7 @@ void func_80180FE4(s32 arg0)
     part = *(Part80180FE4 **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017FA5C *)arg0)->unk8->unk8;
     vtx = ((Unkstruct_8017FA5C *)arg0)->unk8->unk10;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

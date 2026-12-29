@@ -1,14 +1,14 @@
 /* func_80131170: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
-void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c) {
+void func_80131170(Unkstruct_801202A0 *p, s32 *b, s32 c) {
 
     KR_AS(void, func_80131B14)();
     p->unkC2 = 0;
     p->unkC3 = 0;
     p->unk98 = 0;
-    if ((u8 *)b == 0) {
-        ((u8 *)b) = engData_8017EF6C;
+    if (b == 0) {
+        b = engData_8017EF6C;
     }
-    guess_SetLocalVelocity(p, b);
+    guess_SetLocalVelocity(p, (s32)b);
     p->unk1C = 0;
     if (c != 0) {
         if (guess_StartActorSequenceById(p, c) != 0) goto tail;

@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     extern u16 D_801152BA;
     u8 *v1 = a0->unkDC.b;
     Unkstruct_800B5BD8 *spr;
-    u8 *p;
+    Poly12Obj *p;
     s32 y;
     s16 i;
     Blk027 *dst;
@@ -36,12 +36,12 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     a0->unkCC.s = spr;
     func_8001CD50(spr, p);
     engData_801EB1E2 = 0x80;
-    *p = 0x80;
+    p->c0.r = 0x80;
     engData_801EB1E1 = 0xE0;
     engData_801EB1E5 = 0;
     engData_801EB1E4 = 0;
     engData_801EB1E6 = 0;
-    guess_BuildCircle12Points((struct Poly12Obj *)p, 0x38);
+    guess_BuildCircle12Points(p, 0x38);
     rec = engData_801EB260;
     n = (s16)D_801152BA;
     dst = &rec[n];

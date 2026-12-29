@@ -420,7 +420,7 @@ s32 func_8017DC10(s32 *a)
     SetTransMatrix(&guess_g_CameraWsMatrix);
 
     p = (POLY_FT4 *)D_800A5E60;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
 
     bot = a[1];
     y = a[2];

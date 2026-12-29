@@ -505,7 +505,7 @@ void func_80182B74(s32 param_1) {
 #include "common.h"
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-extern s32 D_80126E60[];
+extern Unkstruct_80126948 D_80126E60[];
 
 
 void func_80182BD0(u8 *a0) {

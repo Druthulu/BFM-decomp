@@ -240,7 +240,7 @@ void func_8017C954(s32 arg0)
     func_80052E38(&mtx);
 
     pkt = D_800A5E60;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
     d = D_801DCCA0;
     colA = (d << 16) | (d << 8) | d;
     e = d * 2;
@@ -4314,7 +4314,7 @@ void func_80184C68(u8 *v, s32 idx)
     col = D_801909F0[idx * 2 + (guess_g_FrameCounter & 1)];
     pkt = D_800A5E60;
     D_800A5E60 = pkt + 0x24;
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     pkt[3] = 8;
     LOWU(((POLY_G4 *)pkt)->r0) = col;
     pkt[7] = 0x38;
@@ -4768,7 +4768,7 @@ void func_801857A4(vtx, x, y, cx, cy, w, h, zoff, tp)
     __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus10) wall:sched-load-delay-fill
     pkt = (FT4_801857A4 *)D_800A5E60;
     D_800A5E60 += 0x28;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
     *((u8 *)pkt + 3) = 9;          /* setlen(pkt, 9)                */
     *(u32 *)&pkt->r0 = rgb;        /* rgb = 0x808080                */
     pkt->code = 0x2C;              /* setcode(pkt, 0x2C) = POLY_FT4 */
@@ -4836,7 +4836,7 @@ void func_801857A4(vtx, x, y, cx, cy, w, h, zoff, tp)
  * stack DVECTOR[4], bails the moment the GTE flag word has any bit outside
  * ~0x1000 set, takes the MIN of the four otz values, then fills a POLY_FT4
  * (0x28 bytes) carved out of the shared packet cursor D_800A5E60 and links it
- * into the OT page &D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14].
+ * into the OT page D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex)].
  *   pkt[3] = 9 (tag len), *(u32*)(pkt+4) = 0x808080, pkt[7] = 0x2C (GPU code)
  *   tpage  = getTPage(depth, 0, tx, ty)      -> pkt+0x16
  *   clut   = getClut(cx, cy)                 -> pkt+0x0E
@@ -4944,7 +4944,7 @@ void func_801859F4(SVec_59F4 *vtx, u32 tx, u32 ty, u32 cx, u16 cy, u8 uw,
     s32 w;
 
     pkt = D_800A5E60;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
     D_800A5E60 = pkt + 0x28;
     pkt[3] = 9;
     {

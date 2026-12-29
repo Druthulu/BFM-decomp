@@ -47,7 +47,7 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u16 param_2, u8 *param_3) {
             glyph++;
         }
     }
-    image = (u16 *)(guess_g_GlyphUploadsLeft + 1) + (36 - guess_g_GlyphUploadsLeft[0]) * 24;
+    image = guess_g_GlyphUploadsLeft.image[36 - guess_g_GlyphUploadsLeft.left];
     for (row = 0, pos = 0, out = image; row < 12; row++) {
         *out++ = cell[pos++];
         *out++ = cell[pos];

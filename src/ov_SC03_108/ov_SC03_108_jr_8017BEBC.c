@@ -136,7 +136,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 #undef SHARED_FN
 
 
-extern u16 D_80126CAC;
+extern SVECTOR D_80126CAC;
 extern void func_8002D59C(u16 a0, u16 a1, u16 a2);
 
 void func_8017D764(s32 a0) {
@@ -144,7 +144,7 @@ void func_8017D764(s32 a0) {
     s16 d;
     s16 vol;
 
-    dist = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - D_80126CAC;
+    dist = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - (u16)D_80126CAC.vx;
     if (dist < 0) {
         dist = -dist;
     }
@@ -388,7 +388,7 @@ void func_8017DF10(s32 a0) {
     func_8012AD50((void *)a0);
 }
 
-extern u16 D_80126CAC;
+extern SVECTOR D_80126CAC;
 
 void func_8017DFE8(a0)
 s32 a0;
@@ -396,7 +396,7 @@ s32 a0;
     s16 t;
 
     if (*(u16 *)(a0 + 0xFE) < 2) {
-        t = *(u16 *)(a0 + 6) - D_80126CAC;
+        t = *(u16 *)(a0 + 6) - (u16)D_80126CAC.vx;
         if (t < 0)
             t = -t;
         if (t >= 0x801) {

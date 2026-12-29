@@ -677,7 +677,7 @@ void func_8017DF8C(void *a0)
 
 
 
-extern u32 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern Line_8017E26C_t *D_800A5E60;
 
 void func_8017E26C(void)
@@ -695,7 +695,7 @@ void func_8017E26C(void)
 
     func_800547D8(&engData_801A5888, &m);
     func_80052E38(&m);
-    ot = &D_800A6610[guess_g_DoubleBufferIndex << 12];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     p = D_800A5E60;
     for (i = 0; i < 256; i++) {
         if (D_801A6B40[i].active == 0)

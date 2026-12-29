@@ -456,7 +456,7 @@ s32 func_8017EE08(struct ZnRec *param_1, s16 *param_2, s16 *param_3, u32 a3) {
 
 int func_8017F1E4(short *a0) {
     int data[3];
-    data[0] = D_80126CAC - a0[3];
+    data[0] = D_80126CAC.vx - a0[3];
     data[1] = 0;
     data[2] = D_80126CB0 - a0[7];
     gte_lwc2x3_sqr_6a00();

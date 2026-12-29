@@ -5,6 +5,6 @@
  * Names ledger: config/names.tsv guess_BlendToPresetCamera */
 void guess_BlendToPresetCamera(void) {
     D_80126DB8 = *guess_g_ActiveCamera;
-    *guess_g_ActiveCamera = D_80114EE8;
+    *guess_g_ActiveCamera = D_80114EE8[0];
     D_80127504 = 0x30;
 }

@@ -34,7 +34,7 @@ void SHARED_FN(Src_80016C28 *a0)
         s32 idx;
         u32 *ot;
 
-        ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = D_800A6610[guess_g_DoubleBufferIndex];
         idx = otz + 1;
         if (idx >= 0x1000) idx = 0xFFF;
 

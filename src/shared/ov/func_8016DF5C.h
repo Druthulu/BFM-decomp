@@ -21,7 +21,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         if (iNew == 0) {
             return;
         }
-        base = (Poly12Obj *)(&engData_801A5220);
+        base = &engData_801A5220;
         engData_801A5222 = 0xc0;
         base->c0.r = 0xc0;
         engData_801A5221 = 0;

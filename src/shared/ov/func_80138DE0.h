@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2) {
     u16 *p;
-    if (guess_g_GlyphUploadsLeft[0] == 0) {
+    if (guess_g_GlyphUploadsLeft.left == 0) {
         return 0;
     }
     p = &arg0->unk44;
@@ -28,6 +28,6 @@ s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2) {
     if (arg2 != 0) {
         return 0;
     }
-    guess_g_GlyphUploadsLeft[0] = guess_g_GlyphUploadsLeft[0] - 1;
-    return guess_g_GlyphUploadsLeft[0];
+    guess_g_GlyphUploadsLeft.left = guess_g_GlyphUploadsLeft.left - 1;
+    return guess_g_GlyphUploadsLeft.left;
 }

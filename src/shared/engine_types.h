@@ -190,12 +190,13 @@ typedef struct Map_80133AB0 {
     u16 oy;       /* 0x02 */
     u16 w;        /* 0x04 */
     u16 h;        /* 0x06 */
-    u16 *cells;   /* 0x08 */
-    void *p0C;    /* 0x0C */
-    void *p10;    /* 0x10 */
-    u8  *p14;     /* 0x14 */
-    u8  *p18;     /* 0x18 */
-    u8  *p1C;     /* 0x1C */
+    /* +0x08 to +0x1C: offsets from the header (ofs) until guess_RelocateHeaderOffsets makes them addresses (p) */
+    union { u32 ofs; u16 *p; } cells;   /* 0x08 */
+    union { u32 ofs; s32 *p; } p0C;    /* 0x0C */
+    union { u32 ofs; SVECTOR *p; } p10;    /* 0x10 */
+    union { u32 ofs; u8 *p; } p14;     /* 0x14 */
+    union { u32 ofs; u8 *p; } p18;     /* 0x18: three-edge faces, 0x12 bytes each: an S0_801347A0 without f12 and f14 */
+    union { u32 ofs; S0_801347A0 *p; } p1C;     /* 0x1C: four-edge faces */
 } Map_80133AB0;
 typedef DVECTOR Pair;
 typedef struct {
@@ -233,21 +234,6 @@ typedef MATRIX MATRIX_c2;
 /* --- lift_types.py fleet lift --- */
 
 /* Phase-29 crack-wave lift (func_8012956C family) */
-typedef struct {
-    GsMAP map;
-    GsBG bg; /* f1C, f1E were bg.scrollx, bg.scrolly */
-    u16 f34;
-    u16 f36;
-    u16 f38;
-    union { u16 u; s16 s; } f3A; /* s: func_8012956C (T22.c60) */
-    u16 f3C;
-    s16 f3E;
-    u16 f40;
-    u16 f42;
-    u8 rgb44[2][3]; u8 pad4A[2];
-    s32 unk4C;
-    u8 *unk50;
-} Ent_956C; /* size = 0x54 */
 
 
 /* Phase-29 crack-wave lift (func_801670E4 family) */
@@ -277,7 +263,7 @@ typedef struct {
 typedef struct {
     u16 x;
     u16 unk2;
-    u16 z;
+    s16 z;
     u16 unk6;
     s32 vx;
     s32 vy;

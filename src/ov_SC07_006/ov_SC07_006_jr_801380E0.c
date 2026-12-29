@@ -49,9 +49,9 @@ extern s32 D_800A651C;
 /* func_80138DE0 — advance the text cursor by 1 or 2 after emitting a glyph.
  *
  * Key levers (both required; the body itself is a plain if/else-if):
- *  - guess_g_GlyphUploadsLeft MUST be declared as an ARRAY (`extern s32 guess_g_GlyphUploadsLeft[];`) and accessed as
- *    guess_g_GlyphUploadsLeft[0].  As a scalar, gcc emits the assembler-macro form twice in the tail
- *    (lui+lw %lo / lui+sw %lo via $at, 8 insns); as an array the address is materialised once
+ *  - guess_g_GlyphUploadsLeft MUST be a record or an array, never a scalar; it is GlyphUploads_80138ED0, accessed as
+ *    guess_g_GlyphUploadsLeft.left.  As a scalar, gcc emits the assembler-macro form twice in the tail
+ *    (lui+lw %lo / lui+sw %lo via $at, 8 insns); as a record or an array the address is materialised once
  *    (la $v1 = lui+addiu) and the lw/sw use 0($v1), which is what the target does and is one
  *    instruction shorter.  This is the §40b indexed-global idiom, and it is also the form the
  *    shared engine-core macro DEFINE_func_80138ED0() already uses for this same symbol.

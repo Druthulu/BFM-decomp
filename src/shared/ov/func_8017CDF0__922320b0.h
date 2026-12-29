@@ -43,7 +43,7 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, Unkstruct_801
     part = a1->unk14;
     nparts = a1->unk8;
     vtx = a1->unk10;
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

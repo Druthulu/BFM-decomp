@@ -1514,7 +1514,7 @@ void func_80184934(void *a0, void *a1)
     s32 i;
     u16 w;
 
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     s = *(Poly12Obj **)((s32)a0 + 0x20);
     if (s == 0) {
         return;

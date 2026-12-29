@@ -315,7 +315,7 @@ void func_8017BEBC(s32 arg0)
     part = *(XPart **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017FA5C *)arg0)->unk8->unk8;
     vtx = ((Unkstruct_8017FA5C *)arg0)->unk8->unk10;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
 
     for (j = 0; j < nparts; j++, part++) {
         vtp = &vt[0];
@@ -720,7 +720,7 @@ void func_8017CAD4(s32 *ctx, s32 *model, s32 mtxsrc)
     part = (XPart *)((u8 *)model + 0x14);
     nparts = CAST_WIDTH(s32, (u8 *)model, 8);
     vtx = CAST_WIDTH(u8 *, (u8 *)model, 0x10);
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
 
     for (j = 0; j < nparts; j++, part++) {
         vtp = &vt[0];

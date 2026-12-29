@@ -21,7 +21,7 @@ void func_8017BEE8() {
             guess_ZeroMemory(obj->unk18.s, 0x38);
         }
         if (obj->unk1C.s != 0) {
-            guess_ZeroMemory((void *)obj->unk1C.s, 0x38);
+            guess_ZeroMemory(obj->unk1C.spr, 0x38);
         }
         guess_FreeSmallObject(obj);
     }

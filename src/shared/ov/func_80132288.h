@@ -6,9 +6,9 @@ void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, Mod
     param_1->steps = param_2;
     param_1->pos.h.step = 0;
     param_1->pos.h.tick = 0;
-    param_1->model = (s32)param_3;
+    param_1->model = param_3;
     {
-        register ModelBlk_80132288 *node __asm__("$6") = (ModelBlk_80132288 *)*param_2->node;  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
+        register ModelBlk_80132288 *node __asm__("$6") = param_2->node->model;  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
         if (node->mode == 1) src = node->vtx.p;
         else src = (SVECTOR *)(&node->vtx.ofs + (node->vtx.ofs >> 2));
     }
@@ -19,10 +19,10 @@ void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, Mod
         func_8005C324(dst, src, p3->nvtx << 3);
     }
     {
-        register int *pn __asm__("$3") = param_2->node;  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
-        if (pn[2] != 0) {
+        register AnimNode_80132288 *pn __asm__("$3") = param_2->node;  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
+        if (pn->diff[1] != 0) {
             {
-                register ModelBlk_80132288 *node __asm__("$6") = (ModelBlk_80132288 *)pn[0];  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
+                register ModelBlk_80132288 *node __asm__("$6") = pn->model;  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
                 if (node->mode == 1) src = node->vtx2.p;
                 else src = (SVECTOR *)(&node->vtx.ofs + (node->vtx2.ofs >> 2));
             }
@@ -35,7 +35,7 @@ void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, Mod
         }
     }
     if (param_2->rate < 0) {
-        int *node = param_2->node;
-        func_801325B8(param_3, (ModelBlk_80132288 *)node[0], (Unkstruct_801325B8 *)node[1], (Unkstruct_801325B8 *)node[2], 0x1000);
+        AnimNode_80132288 *node = param_2->node;
+        func_801325B8(param_3, node->model, node->diff[0], node->diff[1], 0x1000);
     }
 }

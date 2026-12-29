@@ -1429,7 +1429,7 @@ void func_8018576C(u8 *vb)
     vv[9] = RS(0x8A) + ((Unkstruct_80135EB0 *)p)->unkA.u + 0x40;
     vv[13] = RS(0x8A) + ((Unkstruct_80135EB0 *)p)->unkA.u + 0x40;
     vz0 = RS(0x8C) - 0x50;
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     vv[14] = vz0;
     vv[10] = vz0;
     vv[6] = vz0;

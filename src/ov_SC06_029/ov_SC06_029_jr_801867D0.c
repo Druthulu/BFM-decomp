@@ -1246,7 +1246,7 @@ void func_80189440(s32 arg0, SV_189440 *v)
 
     col = ((Unkstruct_801202A0 *)arg0)->unkE0.val;
     m = D_800AE620;
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     RotMatrixZ(v[0x35].vx, &m);
     m.t[0] = v[0x34].vz;
     m.t[1] = -0xF2;

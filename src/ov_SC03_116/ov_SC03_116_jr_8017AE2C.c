@@ -594,7 +594,7 @@ void func_8017BF14(s32 arg0, s32 lim)
     part = *(Part **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017BEBC_7 *)arg0)->unk8->unk8;
     vtx = ((Unkstruct_8017BEBC_7 *)arg0)->unk8->unk10;
-    ot = (u32)&D_800A6610[(((Unkstruct_8012956C *)base)->unkA3D2) << 14];
+    ot = (u32)D_800A6610[((Unkstruct_8012956C *)base)->unkA3D2];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

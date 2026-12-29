@@ -224,7 +224,7 @@ void func_8017EE04(void) {
     guess_SetMainCameraHandler((s32)func_8017EF5C, 1);
 }
 
-extern s32 D_80126E60;
+extern Unkstruct_80126948 D_80126E60[];
 
 void func_8017EEB4(void)
 {

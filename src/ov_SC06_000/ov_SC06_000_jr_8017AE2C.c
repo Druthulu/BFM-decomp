@@ -641,7 +641,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
  *           part($s2)  = *(Part35C**)(actor+0xC)      stride 0x14, giv $s1=part+0xC
  *           obj        = *(s32*)(actor+8)
  *           nparts($fp)= *(s32*)(obj+8)   ; vtx($t9) = *(u8**)(obj+0x10)
- *           ot($s7)    = &D_800A6610[guess_g_DoubleBufferIndex << 14]
+ *           ot($s7)    = D_800A6610[guess_g_DoubleBufferIndex]
  *           $s4=&vbuf (spilled to 0x108), $s5=&g.sz0, $s6=&g.sz1, $t8=0xFFFFFF
  *           if (nparts <= 0) -> .L8017EE5C (store-back only)
  *
@@ -800,7 +800,7 @@ void func_8017E35C(s32 arg0)
     part = *(Part35C **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017FA5C *)arg0)->unk8->unk8;
     vtx = ((Unkstruct_8017FA5C *)arg0)->unk8->unk10;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;
@@ -1062,7 +1062,7 @@ s32 func_8017EF08(s32 a0) {
  *   lim  = func_800491EC() + *(s32*)(arg0+0x64);       -> spill 0x100
  *   func_800547D8(arg2, &mtx); func_80052E38(&mtx);
  *   pkt  = D_800A5E60;                     ($t5, kept live over the whole loop)
- *   ot   = &D_800A6610[(u16)guess_g_DoubleBufferIndex << 14];         ($t9)
+ *   ot   = D_800A6610[(u16)guess_g_DoubleBufferIndex];         ($t9)
  *   d = D_801AE6E0; colA = d|d<<8|d<<16;               -> spill 0x108
  *   e = d*2; if (e > 0xFF) e = 0xFF; colB = ...;       -> spill 0x110 (sltiu!)
  *   part = (Part*)(arg1+0x14)   -> spill 0x120 ; giv part+0xC -> $s1
@@ -1273,7 +1273,7 @@ void func_8017EF68(s32 arg0, s32 arg1, s32 arg2)
     func_80052E38(&mtx);
 
     pkt = D_800A5E60;
-    ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
     d = D_801AE6E0;
     colA = (d << 16) | (d << 8) | d;
     e = d * 2;
@@ -5875,7 +5875,7 @@ void func_80187B34(void *a0)
 
     if ((((Unkstruct_8017E2EC_3 *)stk)->unk48 & 0xFFFFEFFF) == 0) {
         idx = ((Unkstruct_8017E2EC_3 *)stk)->unk50 + 1;
-        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
         {
             u16 flags2 = ((Unkstruct_800B5BD8 *)a0)->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {

@@ -4,9 +4,9 @@
  * Confidence medium, xref chain: rec = func_801399A8() (first free of guess_g_TextBoxes 1-2); func_801377B4(a0, 0, rec): +0 = text, +4 = 1; func_80158FA4 passes the start prompt
  * Names ledger: config/names.tsv guess_OpenTextWindow */
 s32 guess_OpenTextWindow(s32 a0) {
-    s32 s0 = func_801399A8();
+    struct S8013A0A4 *s0 = func_801399A8();
     if (s0 != 0) {
         func_801377B4(a0, 0, s0);
     }
-    return s0;
+    return (s32)s0;
 }

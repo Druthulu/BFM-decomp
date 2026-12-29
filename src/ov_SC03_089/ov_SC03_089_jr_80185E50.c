@@ -1620,7 +1620,7 @@ void func_801887E8(void *a0, void *a1)
 
 
 
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     s = *(Src_801887E8 **)((s32)a0 + 0x20);
     if (s == 0) {
         return;

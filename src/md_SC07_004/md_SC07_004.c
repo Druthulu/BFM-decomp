@@ -8451,7 +8451,7 @@ void func_801AF368(Unkstruct_800B5BD8 *a0)
 
     if ((stk->unk48 & 0xFFFFEFFF) == 0) {
         idx = stk->unk50 + 1;
-        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
         {
             u16 flags2 = a0->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {

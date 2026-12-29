@@ -127,7 +127,7 @@ void func_8017E014(void) {
 
 #include "common.h"
 
-extern s32 D_80126E60[];
+extern Unkstruct_80126948 D_80126E60[];
 
 void func_8017E0B4(void)
 {
@@ -244,7 +244,7 @@ void func_8017E454(void) {
 }
 
 
-extern s32 D_80126E60[];
+extern Unkstruct_80126948 D_80126E60[];
 
 void func_8017E4F8(void)
 {
@@ -338,7 +338,7 @@ void func_8017E6FC(void) {
 void func_8017E798(void *a0) {
 
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    extern s32 D_80126E60[];
+    extern Unkstruct_80126948 D_80126E60[];
     u8 *base;
     Vec8_DB0 a;
     Vec8_DB0 b;

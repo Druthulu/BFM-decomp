@@ -12,7 +12,7 @@ void func_8012956C(void) {
     if (D_80114EE0 == 0) {
         return;
     }
-    base = (Ent_956C *)&guess_g_BackgroundLayers;
+    base = guess_g_BackgroundLayers;
     for (i = 0; i < 2; i++) {
         switch (base->f34) {
         case 0x7FFF:

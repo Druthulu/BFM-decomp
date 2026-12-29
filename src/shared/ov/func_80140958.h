@@ -54,7 +54,8 @@ Sp_80175DA8 *func_80140958(Sp_80175DA8 *packet, s16 first, s16 end)
                 packet->uv.t.clut = 0x4056;
                 packet->xy.p.x = engData_8017FAA8[0] + D_8011516A[first].vx + 74;
                 packet->wh.s.w = packet->wh.s.h = 8;
-                addPrim(&guess_g_FrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2], packet);
+                { volatile u16 *buffer = &guess_g_DoubleBufferIndex;
+                addPrim(&guess_g_FrontOrderingTables[*buffer].unk4.v0.org[2], packet); }
                 packet++;
             }
         }

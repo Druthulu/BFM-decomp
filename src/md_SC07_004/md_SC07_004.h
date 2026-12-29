@@ -5,7 +5,7 @@
 #include "game.h"
 
 extern u8 *D_800A5E60;
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern Mtx32_801A90D8 D_800AE620;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s16 D_800B9AB8;

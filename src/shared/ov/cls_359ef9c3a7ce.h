@@ -16,7 +16,7 @@ void SHARED_FN(Unkstruct_8018B1B4 *arg0)
     u16 len;
     u32 otz;
 
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     len = arg0->unk6;
     if (len == 0) {
         return;

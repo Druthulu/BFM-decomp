@@ -1303,7 +1303,7 @@ void func_80180F98(void *a0, void *a1)
     s32 i;
     u16 w;
 
-    ot = (u32 *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = D_800A6610[guess_g_DoubleBufferIndex];
     s = *(Src_80180F98 **)((s32)a0 + 0x20);
     if (s == 0) {
         return;

@@ -6,7 +6,7 @@ void func_80188828(Unkstruct_801202A0 *a0) {
     if (self->unk1C == 0x30) {
         func_8013CABC();
     } else if (self->unk1C == 0x10) {
-        func_801890F8((void *)self->unkD0.val);
+        func_801890F8(self->unkD0.a);
     }
     if ((u16)self->unk84 & 1) {
         self->unk64->unk4.i.hi.u = self->unk64->unk4.i.hi.u - 3;

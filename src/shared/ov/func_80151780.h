@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80151780(Unkstruct_80126B58 *a0) {
     u8 idx;
-    s32 *tbl;
-    s32 fp;
+    void (**tbl)(Unkstruct_80126B58 *);
+    void (*fp)(Unkstruct_80126B58 *);
     idx = a0->unkDD;
-    tbl = (s32 *)a0->unk1F0;
+    tbl = a0->unk1F0;
     if (idx != 0 && idx < 0x21) {
         fp = tbl[idx - 1];
         if (fp != 0) {
@@ -16,13 +16,13 @@ void func_80151780(Unkstruct_80126B58 *a0) {
                     D_8011DB1A = func_80029D3C(cur);
                 }
             }
-            (*(void (**)(s32))((s32)tbl + (s32)(a0->unkDD) * 4 - 4))(a0);
+            tbl[a0->unkDD - 1](a0);
             D_801151FC = D_80127518;
         } else {
             func_80151878(a0);
         }
     } else {
-        (*(void (**)(s32))((s32)tbl + 8))(a0);
+        tbl[2](a0);
     }
     if ((a0->unkF0 & 0x200) != 0) {
         func_80153B58(a0);

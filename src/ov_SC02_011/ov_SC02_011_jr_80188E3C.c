@@ -3143,7 +3143,7 @@ u8 *func_8018D820(s16 a0, u8 *a1, s32 a2) {
 
 #include "../shared/engine_prelude.h"  /* match_one-only: gives Mat32_8018A390_8018FE94; the real TU already includes this */
 
-extern u16 D_80126CB4;
+extern SVECTOR D_80126CB4;
 extern u16 D_80126CB6;
 extern u16 D_80126CB8;
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
@@ -3180,7 +3180,7 @@ found:
     goto tail;
 
 body:
-    CAST_ALIAS(s16, a0, 0x6) = D_80126CB4;
+    CAST_ALIAS(s16, a0, 0x6) = D_80126CB4.vx;
     CAST_ALIAS(s16, a0, 0xA) = D_80126CB6;
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = D_80126CB8;
 

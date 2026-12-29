@@ -1,7 +1,7 @@
 /* func_80135888: one body for every overlay; engData_ names are each overlay's own data (config/symbols.<overlay>.txt). */
 s32 func_80135888(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *arg3) {
     s32 pad_[8];
-    void **sp;
+    Unkstruct_80135EB0 *sp;
     s32 p1;
     s32 mode;
     Unkstruct_8001C9D0 *p0;
@@ -17,22 +17,22 @@ s32 func_80135888(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
         return 0;
     case 1:
         base = &p0->unk34.coord;
-        sp = (p1 & 0xFFFFFFF) | 0x80000000;
+        sp = (Unkstruct_80135EB0 *)((p1 & 0xFFFFFFF) | 0x80000000);
         mode = 0;
         break;
     case 2:
         base = &p0->unk34.coord;
-        sp = (p1 & 0xFFFFFFF) | 0x80000000;
+        sp = (Unkstruct_80135EB0 *)((p1 & 0xFFFFFFF) | 0x80000000);
         mode = 1;
         break;
     case 3:
         base = &p0->unk34.coord;
-        sp = (s32)&engData_801A447C;
+        sp = &engData_801A447C;
         mode = 0;
         break;
     case 4:
-        base = (MATRIX *)&engData_801A445C;
-        sp = (s32)&engData_801A447C;
+        base = &engData_801A445C.m;
+        sp = &engData_801A447C;
         mode = 1;
         break;
     }
@@ -41,7 +41,7 @@ s32 func_80135888(Unkstruct_8001C9D0 *arg0, s32 arg1, SVECTOR *arg2, SVECTOR *ar
         if (func_80135EB0(sp, 0) != 0) {
             goto hit;
         }
-        sp = *sp;
+        sp = sp->unk0;
         if (sp == 0) {
             return 0;
         }
@@ -51,7 +51,7 @@ hit:
                 func_80136A94(mode, p0, p3, base);
                 return 1;
             }
-            sp = *sp;
+            sp = sp->unk0;
         } while (sp != 0);
         return 0;
     }

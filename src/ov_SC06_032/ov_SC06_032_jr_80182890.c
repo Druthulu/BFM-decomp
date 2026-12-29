@@ -298,7 +298,7 @@ void func_80182E68(s32 a0) {
 
 void func_80183040(s32 param_1) {
 
-    extern u16 D_80126CB4;
+    extern SVECTOR D_80126CB4;
     extern u16 D_80126CB6;
     extern u16 D_80126CB8;
     u16 uVar1;
@@ -338,7 +338,7 @@ void func_80183040(s32 param_1) {
             s32 r = guess_TickWaitTimer(param_1);
             if (r == 0) return;
         }
-        CAST_WIDTH(u16, param_1, 0xF4) = D_80126CB4;
+        CAST_WIDTH(u16, param_1, 0xF4) = D_80126CB4.vx;
         *(u16 *)(param_1 + 0xF6) = D_80126CB6;
         {
             u16 tmp = D_80126CB8;
@@ -2590,7 +2590,7 @@ void func_801875D0(void)
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PrimTag *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (PrimTag *)D_800A6610[guess_g_DoubleBufferIndex];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D0B80;
@@ -2859,7 +2859,7 @@ void func_80187EDC(void *a0)
 
     if ((((Unkstruct_8017E2EC_3 *)stk)->unk48 & 0xFFFFEFFF) == 0) {
         idx = ((Unkstruct_8017E2EC_3 *)stk)->unk50 + 1;
-        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
         {
             u16 flags2 = ((Unkstruct_800B5BD8 *)a0)->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {
@@ -6871,7 +6871,7 @@ void func_8018F3E4(void)
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PrimTag *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (PrimTag *)D_800A6610[guess_g_DoubleBufferIndex];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D0DC0;

@@ -7,7 +7,7 @@ void func_80140F00(void) {
         p = engData_8017FBAC[0];
         r = guess_IntToBcd_2(func_80029FE4() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 4, 1);
-        strcpy(p + 0xA, (char *)func_8002AAB4());
+        strcpy(p + 0xA, func_8002AAB4());
 
         p = engData_8017FBCC[0];
         r = guess_IntToBcd_2(func_8002A26C() + 1, 0x18);

@@ -182,7 +182,7 @@ __asm__(".text\n"
 
 extern s32 D_800A5E60;
 extern OtPair_800A651C D_800A651C[];
-extern u8  D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 extern OtPair_800A651C guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
 // @class: other
@@ -272,7 +272,7 @@ void main(void) {
                 p->unkA3AC += p->unkA3A8;
 
                 D_800A651C[p->unkA3D2].a =
-                    (s32)(D_800A6610 + p->unkA3D2 * 16384);
+                    (s32)D_800A6610[p->unkA3D2];
                 D_800A6528[p->unkA3D2][0] =
                     p->unkA3D2 * 16384 + (s32)D_800AA60C;
                 func_80059BFC(D_800A651C[p->unkA3D2].a, 0x1000);
@@ -866,7 +866,7 @@ void func_800120DC(u16 *arg0, u16 *arg1) {
  */
 
 extern s32 D_800A5E60;
-extern u8 D_800A6610[];
+extern u32 D_800A6610[][0x1000];
 
 void func_8001212C(void) {
 
@@ -875,7 +875,7 @@ void func_8001212C(void) {
     PrimTag *ot;
 
     p = (Sprt24 *)D_800A5E60;
-    ot = (PrimTag *)(D_800A6610 + base->unkA3D2 * 0x4000);
+    ot = (PrimTag *)D_800A6610[base->unkA3D2];
 
     p->unk0.b.len = 5;
     LOWU(p->tpage) = 0xE1000018;

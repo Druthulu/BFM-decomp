@@ -297,7 +297,7 @@ void func_80186B4C(s32 a0) {
 
 void func_80186D24(s32 param_1) {
 
-    extern u16 D_80126CB4;
+    extern SVECTOR D_80126CB4;
     extern u16 D_80126CB6;
     extern u16 D_80126CB8;
     u16 uVar1;
@@ -337,7 +337,7 @@ void func_80186D24(s32 param_1) {
             s32 r = guess_TickWaitTimer(param_1);
             if (r == 0) return;
         }
-        CAST_WIDTH(u16, param_1, 0xF4) = D_80126CB4;
+        CAST_WIDTH(u16, param_1, 0xF4) = D_80126CB4.vx;
         *(u16 *)(param_1 + 0xF6) = D_80126CB6;
         {
             u16 tmp = D_80126CB8;
@@ -2812,7 +2812,7 @@ void func_8018B3D0(void)
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PrimTag *)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+    ot = (PrimTag *)D_800A6610[guess_g_DoubleBufferIndex];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D0C40;

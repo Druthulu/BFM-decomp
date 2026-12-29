@@ -213,7 +213,7 @@ void func_8017FA5C(s32 arg0, s32 arg1, s32 arg2)
 
         nparts = ((Unkstruct_8017FA5C_2 *)arg1)->unk8;
         vtx = *(u8 **)(arg1 + 0x10);
-        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
         xoff = arg2;
         part = (Part *)(arg1 + 0x14);
 

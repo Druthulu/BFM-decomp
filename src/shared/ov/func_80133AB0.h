@@ -14,8 +14,10 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, Map_80133AB0 *map)
     u32 hib;
     u16 harg;
     s32 ret;
-    void *p0C, *p10;
-    u8 *p14, *p18, *p1C;
+    s32 *p0C;
+    SVECTOR *p10;
+    u8 *p14, *p18;
+    S0_801347A0 *p1C;
     u16 *cells;
 
     pC->vx = pA->vx - pB->vx;
@@ -32,12 +34,12 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, Map_80133AB0 *map)
         return 0;
 
     cell = Yc * map->w + Xc;
-    cells = map->cells;
-    p14 = map->p14;
-    p0C = map->p0C;
-    p10 = map->p10;
-    p18 = map->p18;
-    p1C = map->p1C;
+    cells = map->cells.p;
+    p14 = map->p14.p;
+    p0C = map->p0C.p;
+    p10 = map->p10.p;
+    p18 = map->p18.p;
+    p1C = map->p1C.p;
     k = cell * 2;
     off = cells[k];
     cnt = cells[k + 1];
@@ -50,7 +52,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, Map_80133AB0 *map)
         if (hib == 0) {
             s0 = (S0_801347A0 *)(p18 + raw * 18);
         } else {
-            s0 = (S0_801347A0 *)(p1C + (raw & 0x7fff) * 22);
+            s0 = p1C + (raw & 0x7fff);
         }
         ret = (s16)func_80133CD4((s16)(harg | flag), s0, p10, p0C);
         if (ret != 0) {

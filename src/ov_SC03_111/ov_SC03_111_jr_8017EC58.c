@@ -73,7 +73,7 @@ void func_8017FB38(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         pkt = D_800A5E60;
 
         nparts = *(s32 *)(arg1 + 8);
-        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
         rot = arg2;
         zoff = arg3;
         vtx = *(u8 **)(arg1 + 0x10);

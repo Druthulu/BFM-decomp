@@ -13,7 +13,7 @@ void func_80169F3C(Unkstruct_8011D030 *param_1)
         iVar1->head.unk24.b.unk25.s = 0x60;
         iVar1->head.unk24.b.unk24.s = 0x60;
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
-        guess_StartPairSequence(&iVar1->head, &param_1->unk24.seq, (PairSeqEnt_80128EA8 *)engData_80181C58);
+        guess_StartPairSequence(&iVar1->head, &param_1->unk24.seq, engData_80181C58);
         param_1->unk2.s = param_1->unk2.s + 1;
     } else {
         guess_FreeSmallObject(param_1);

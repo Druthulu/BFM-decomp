@@ -32,7 +32,7 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     LOWU(pkt->r0) = 0x808080;
     va = &p->unkDC.val;
     pkt->code = 0x2C;
-    ot = (u32 *)&D_800A6610[d << 14];
+    ot = D_800A6610[d];
 
     r0 = &guess_g_CameraWsMatrix;
     gte_SetRotMatrix(r0);

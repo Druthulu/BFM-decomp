@@ -1518,7 +1518,7 @@ void func_801846CC(void *a0)
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = CAST_NONSTRUCT(s32, (u8 *)(*(void **)((u8 *)a0 + 0x20)), 0x50);
 
     if (((Unkstruct_801202A0 *)a0)->unk100.h < 0) {
-        local.f0 = D_80126CB4;
+        local.f0 = D_80126CB4.vx;
         local.f2 = CAST_NONSTRUCT(u16, (u8 *)(*(void **)((u8 *)a0 + 0x64)), 0xA);
         local.f4 = D_80126CB8;
     } else {

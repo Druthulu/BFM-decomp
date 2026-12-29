@@ -39,7 +39,7 @@ extern s32 guess_TickWaitTimer_2(void *);
 extern void func_80146EC0(s32, s32, s32, SVECTOR *);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern Ent_80164930_80164930 *func_8014C088(void *, s32);
-extern Unkstruct_801202A0 *func_8014C168(s32 *, s32);
+extern Unkstruct_801202A0 *func_8014C168(Unkstruct_80126B58 *, s32);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern void func_801655E4(void *);
 extern s32 func_80165910(Unkstruct_80126B58 *);

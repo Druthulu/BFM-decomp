@@ -10685,7 +10685,7 @@ void func_8018F02C(void *a0)
 
     if ((((Unkstruct_8017E2EC_3 *)stk)->unk48 & 0xFFFFEFFF) == 0) {
         idx = ((Unkstruct_8017E2EC_3 *)stk)->unk50 + 1;
-        ot = (u32)&D_800A6610[guess_g_DoubleBufferIndex << 14];
+        ot = (u32)D_800A6610[guess_g_DoubleBufferIndex];
         {
             u16 flags2 = ((Unkstruct_800B5BD8 *)a0)->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {
@@ -10863,7 +10863,7 @@ int func_8018F658(short *pos, int a1, int a2) {
  *
  *  - `(otz << 2) + (u32)ot`, NOT `ot + otz`: gcc keeps the written operand order
  *    for the `addu`, and the target is `addu $s0, $v0, $s4` (offset first).
- *    Same reason `&D_800A6610[idx << 14]` gives `addu $s4, $v0, $v1`.
+ *    Same reason `D_800A6610[idx]` gives `addu $s4, $v0, $v1`.
  *
  *  - `mp` (a pointer local bound to &mtx) is what puts the matrix address in a
  *    callee-saved register ($s0) and turns both call-site setups into `addu
